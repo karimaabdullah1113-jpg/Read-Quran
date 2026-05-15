@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>قۇرئان خەتىم ئىزلىگۈچى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f5f7f5;color:#1a2e1a;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:1.25rem 1rem 2rem}
+.header{text-align:center;margin-bottom:1.25rem}
+.arabic{font-family:'Amiri',serif;font-size:22px;color:#1D9E75;letter-spacing:1px}
+.title{font-size:20px;font-weight:500;color:#1a2e1a;margin-top:4px}
+.sub{font-size:12px;color:#666;margin-top:2px}
+.clock-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1.25rem}
+.clk{font-family:'Amiri',serif;font-size:28px;color:#1D9E75;letter-spacing:2px}
+.dt{font-size:12px;color:#666}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+.stat{background:#fff;border-radius:10px;padding:.65rem .5rem;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sn{font-size:20px;font-weight:500;color:#1D9E75}
+.sl{font-size:10px;color:#888;margin-top:2px}
+.overall-bar{margin-bottom:1.25rem;background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.ob-top{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:6px}
+.ob-track{height:8px;background:#e8f5e9;border-radius:4px;overflow:hidden}
+.ob-fill{height:100%;background:#1D9E75;border-radius:4px;transition:width .4s}
+.pare-label{font-size:11px;font-weight:500;color:#888;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.pare-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:1.25rem}
+.pare-cell{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;border:0.5px solid #ddd}
+.pare-cell.done{color:#fff}
+.pare-cell.todo{background:#f0f0f0;color:#999}
+.members-label{font-size:11px;font-weight:500;color:#888;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.member-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.mc{background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:.8rem 1rem;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:12px;flex-shrink:0}
+.minfo{flex:1;min-width:0}
+.mname{font-size:14px;font-weight:500;color:#1a2e1a}
+.mpare{font-size:11px;color:#888;margin-top:1px}
+.mprog{display:flex;align-items:center;gap:6px;margin-top:6px}
+.mtrack{flex:1;height:5px;background:#e8f5e9;border-radius:3px;overflow:hidden}
+.mfill{height:100%;border-radius:3px;transition:width .4s}
+.mpct{font-size:11px;color:#888;min-width:28px;text-align:right}
+.mbadge{font-size:10px;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.done-badge{background:#E1F5EE;color:#085041}
+.partial-badge{background:#9FE1CB;color:#085041}
+.todo-badge{background:#f0f0f0;color:#888}
+.log-btn{padding:5px 10px;font-size:12px;border:0.5px solid #ccc;border-radius:8px;background:#f9f9f9;color:#555;cursor:pointer;flex-shrink:0;font-weight:500;font-family:'DM Sans',sans-serif}
+.log-btn:hover{border-color:#1D9E75;color:#1D9E75;background:#E1F5EE}
+.log-btn:active{background:#c8ede0}
+.khatam-banner{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:12px;padding:.75rem 1rem;text-align:center;margin-bottom:1rem;display:none}
+.khatam-banner.show{display:block}
+.khatam-txt{font-family:'Amiri',serif;font-size:18px;color:#085041}
+.ornament{text-align:center;color:#1D9E75;font-size:13px;opacity:.4;letter-spacing:4px;margin-bottom:.5rem}
+.dua-box{border:0.5px solid #d0e8d0;border-radius:12px;padding:1.25rem 1.5rem;background:#fff;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.dua-title{font-family:'Amiri',serif;font-size:17px;color:#1D9E75;margin-bottom:.75rem}
+.dua-text{font-size:13px;color:#555;line-height:2.2;direction:rtl;font-family:'DM Sans',sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="ornament">❖ ✦ ❖</div>
+    <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="title">قۇرئان خەتىم ئىزلىگۈچى</div>
+    <div class="sub">10 ئەزا · ھەر بىرى 3 پارە · جەمئى 30 پارە تاماملىنىدۇ</div>
+  </div>
+
+  <div class="clock-row">
+    <div class="clk" id="clk">--:--:--</div>
+    <div class="dt" id="dt"></div>
+  </div>
+
+  <div class="khatam-banner" id="khatamBanner">
+    <div class="khatam-txt">الحمد لله — خەتىم تاماملاندى!</div>
+    <div style="font-size:12px;color:#0F6E56;margin-top:4px">تىمىڭىز پۈتكۈل قۇرئانىكەرىمنى خەتىم قىلدى</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="sn" id="sDone">0</div><div class="sl">تاماملانغان پارە</div></div>
+    <div class="stat"><div class="sn" id="sLeft">30</div><div class="sl">قالغان پارە</div></div>
+    <div class="stat"><div class="sn" id="sPct">0%</div><div class="sl">تاماملاندى</div></div>
+    <div class="stat"><div class="sn" id="sMembers">10</div><div class="sl">ئەزالار</div></div>
+  </div>
+
+  <div class="overall-bar">
+    <div class="ob-top"><span>ئومۇمىي ئىلگىرىلەش</span><span id="obPct">0 / 30 پارە</span></div>
+    <div class="ob-track"><div class="ob-fill" id="obFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="pare-label">30 پارە خەرىتىسى</div>
+  <div class="pare-grid" id="pareGrid"></div>
+
+  <br>
+  <div class="members-label">تىم ئەزالىرى</div>
+  <div class="member-list" id="memberList"></div>
+
+  <div class="dua-box">
+    <div class="dua-title">— دۇئا —</div>
+    <div class="dua-text">
+      ئى رەھمان ۋە رەھىملىك ئاللاھ!<br>
+      ئوقۇغان قۇرئانىمىزنى قوبۇل قىلغىن،<br>
+      گۇناھلىرىمىزنى مەغپىرەت قىلغىن،<br>
+      ئاتا-ئانىمىزغا، ئائىلىمىزگە ۋە بارچە مۇسۇلمانلارغا<br>
+      تىنچلىق، سالامەتلىك ۋە ھىدايەت نېسىپ قىلغىن.<br>
+      قەلبلىرىمىزنى قۇرئان نۇرى بىلەن يورۇتۇپ،<br>
+      بىزنى ئىماندا مۇستەھكەم قىلغىن.<br>
+      دۇنيادا ۋە ئاخىرەتتە ياخشىلىق ئاتا قىلغىن.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const COLORS=[
+  {bg:'#E1F5EE',txt:'#085041',fill:'#1D9E75'},
+  {bg:'#E6F1FB',txt:'#0C447C',fill:'#185FA5'},
+  {bg:'#FAEEDA',txt:'#633806',fill:'#BA7517'},
+  {bg:'#FBEAF0',txt:'#72243E',fill:'#993556'},
+  {bg:'#EAF3DE',txt:'#27500A',fill:'#3B6D11'},
+  {bg:'#FAECE7',txt:'#712B13',fill:'#993C1D'},
+  {bg:'#EEEDFE',txt:'#3C3489',fill:'#534AB7'},
+  {bg:'#FCEBEB',txt:'#791F1F',fill:'#A32D2D'},
+  {bg:'#9FE1CB',txt:'#04342C',fill:'#0F6E56'},
+  {bg:'#FAC775',txt:'#412402',fill:'#854F0B'},
+];
+
+const DEFAULT_MEMBERS=[
+  {name:'رۇقىيە خانىم',pare:[1,2,3]},
+  {name:'مەدىنە ھاجىم',pare:[4,5,6]},
+  {name:'ئامانگۈل ھاجىم',pare:[7,8,9]},
+  {name:'زۇلەيھا ھاجىم',pare:[10,11,12]},
+  {name:'ئارزىگۈل خانىم',pare:[13,14,15]},
+  {name:'كەرىمە خانىم',pare:[16,17,18]},
+  {name:'بۇخەلچەم خانىم',pare:[19,20,21]},
+  {name:'مەستۇرە ھاجىم',pare:[22,23,24]},
+  {name:'ئامىنە خانىم',pare:[25,26,27]},
+  {name:'ئانارگۈل خانىم',pare:[28,29,30]},
+];
+
+let members = JSON.parse(localStorage.getItem('qk-members') || 'null') || DEFAULT_MEMBERS;
+let completedPare = JSON.parse(localStorage.getItem('qk-done') || '{}');
+
+function initials(n){
+  const w=n.trim().split(/\s+/);
+  return w.map(x=>x[0]||'').join('').toUpperCase().slice(0,2)||'??';
+}
+
+function pareOwner(p){
+  for(let i=0;i<members.length;i++){if(members[i].pare.includes(p))return i;}
+  return -1;
+}
+
+function renderPareGrid(){
+  const g=document.getElementById('pareGrid');
+  g.innerHTML='';
+  for(let p=1;p<=30;p++){
+    const done=completedPare[p];
+    const owner=pareOwner(p);
+    const c=owner>=0?COLORS[owner%COLORS.length]:null;
+    const cell=document.createElement('div');
+    cell.className='pare-cell '+(done?'done':'todo');
+    cell.textContent=p;
+    if(done&&c){cell.style.background=c.fill;cell.style.color='#fff';cell.style.borderColor=c.fill;}
+    cell.title=`${p}-پارە${owner>=0?' — '+members[owner].name:''}${done?' ✓':''}`;
+    g.appendChild(cell);
+  }
+}
+
+function renderMembers(){
+  const list=document.getElementById('memberList');
+  list.innerHTML='';
+  members.forEach((m,i)=>{
+    const c=COLORS[i%COLORS.length];
+    const total=m.pare.length;
+    const done=m.pare.filter(p=>completedPare[p]).length;
+    const pct=total?Math.round(done/total*100):0;
+    const status=done===total&&total>0?'done':done>0?'partial':'todo';
+    const badgeCls=status==='done'?'done-badge':status==='partial'?'partial-badge':'todo-badge';
+    const badgeTxt=status==='done'?'تاماملاندى':done+'/'+total+' پارە';
+    const pareList=m.pare.map(p=>p+'-پارە').join('، ');
+    const div=document.createElement('div');
+    div.className='mc';
+    div.innerHTML=`
+      <div class="av" style="background:${c.bg};color:${c.txt}">${initials(m.name)}</div>
+      <div class="minfo">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="mname">${m.name}</div>
+          <span class="mbadge ${badgeCls}">${badgeTxt}</span>
+        </div>
+        <div class="mpare">${pareList}</div>
+        <div class="mprog">
+          <div class="mtrack"><div class="mfill" style="width:${pct}%;background:${c.fill}"></div></div>
+          <span class="mpct">${pct}%</span>
+          <button class="log-btn" onclick="togglePare(${i})">📖 ئوقۇپ بولدۇم</button>
+        </div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+function renderStats(){
+  const done=Object.values(completedPare).filter(Boolean).length;
+  const left=30-done;
+  const pct=Math.round(done/30*100);
+  document.getElementById('sDone').textContent=done;
+  document.getElementById('sLeft').textContent=left;
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('sMembers').textContent=members.length;
+  document.getElementById('obPct').textContent=done+' / 30 پارە';
+  document.getElementById('obFill').style.width=pct+'%';
+  document.getElementById('khatamBanner').className='khatam-banner'+(done===30?' show':'');
+}
+
+function togglePare(memberIdx){
+  const m=members[memberIdx];
+  const allDone=m.pare.every(p=>completedPare[p]);
+  m.pare.forEach(p=>completedPare[p]=!allDone);
+  save();render();
+}
+
+function save(){
+  try{
+    localStorage.setItem('qk-members',JSON.stringify(members));
+    localStorage.setItem('qk-done',JSON.stringify(completedPare));
+  }catch{}
+}
+
+function render(){renderStats();renderPareGrid();renderMembers();}
+
+const UY_DAYS=['يەكشەنبە','دۈشەنبە','سەيشەنبە','چارشەنبە','پەيشەنبە','جۈمە','شەنبە'];
+const UY_MONTHS=['يانۋار','فېۋرال','مارت','ئاپرېل','ماي','ئىيۇن','ئىيۇل','ئاۋغۇست','سېنتەبىر','ئۆكتەبىر','نويابىر','دېكابىر'];
+
+function tick(){
+  const n=new Date();
+  const pad=x=>String(x).padStart(2,'0');
+  document.getElementById('clk').textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
+  document.getElementById('dt').textContent=`${UY_DAYS[n.getDay()]}، ${n.getDate()} ${UY_MONTHS[n.getMonth()]} ${n.getFullYear()}`;
+}
+
+tick();
+setInterval(tick,1000);
+render();
+</script>
+</body>
+</html>
